@@ -1,11 +1,13 @@
-# AI Trading Platform — starter kit v0.1
+# AI Trading Platform — planning baseline v0.2
 Working name; planning baseline, 2026-12-14.
 
 ## Start here
 1. Read PROJECT_STATUS.md and HANDOVER.md.
-2. Review docs/01_planning/PROJECT_MASTER.md and PROJECT_REQUIREMENTS.md.
-3. Open this folder in VS Code. Initialize a private Git repository (`git init -b main`, `git add .`, `git commit -m "Initialize planning baseline"`). Create an empty private GitHub repository and follow its push instructions.
-4. Give ChatGPT and Claude the latest committed documents. Never upload credentials or restricted datasets.
-5. Start task T03: verify data sources. No API purchases or live orders yet.
+2. Review docs/01_planning/ (PROJECT_MASTER, PROJECT_REQUIREMENTS, DEVELOPMENT_ROADMAP).
+3. See docs/07_management/ for decisions, audit resolution, tasks and risks; docs/03_research/ for data sources; docs/08_ai_collaboration/ for the working protocol.
+4. Keep the GitHub repository private. Never upload credentials or restricted datasets.
+5. Work on one task per branch; merge into main only with owner approval.
+
+Personal, single-user use only. No API purchases or live orders.
 
 Markdown is the specification; Excel is the tracking register. No trading application is implemented. See AGENTS.md for session rules.
