@@ -19,5 +19,9 @@
 | D16 | 2026-12-14 | Long-only swing pilot; 1, 2 and 3-session targets; decision time 8:00 PM IST | Provisional | ChatGPT review of 3828535 |
 | D17 | 2026-12-14 | CSV as canonical register format, Excel as generated report only; no data discarded | Proposed, needs owner approval | Readable diffs, one source of truth |
 | D18 | 2026-12-14 | T03 acceptance criteria in docs/03_research/T03_ACCEPTANCE_CRITERIA.md | Provisional | Define pass/fail before research |
+| D19 | 2026-12-14 | Intraday is included with swing in the initial planned release, subject to data, validation and paper-trading gates. Supersedes "intraday later" in D08 and the swing-first scope in D16 | User stated (owner decision) | Owner scope change |
+| D20 | 2026-12-14 | Separate intraday and swing engines on shared modular infrastructure | Proposed (T02-B) | Different data, costs and rules |
+| D21 | 2026-12-14 | Intraday horizons 15, 30, 60 minutes and remaining session; data-history targets and news thresholds | Provisional | Pending feasibility |
+| D22 | 2026-12-14 | 1-session target is same-day for execution, prediction-only at first; swing simulation uses 2 and 3 sessions | Provisional | Avoid daily-candle execution assumptions |
 
 Append changes with evidence, alternatives and approval; do not erase history.

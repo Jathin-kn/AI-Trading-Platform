@@ -1,4 +1,4 @@
-# Requirements | draft v0.3 (proposed, T02-B)
+# Requirements | draft v0.4 (proposed, T02-B)
 R01-R11 keep their original IDs. R12 onwards are new. No ID was renumbered.
 
 ## Functional requirements
@@ -27,8 +27,20 @@ R01-R11 keep their original IDs. R12 onwards are new. No ID was renumbered.
 | R21 | Data rights register | Per source: collection, storage, ML training, backtesting and derived data or model rights, with evidence and date |
 | R22 | Monitor model drift and market regime | Defined metrics and review trigger; no automatic retraining into use without owner approval |
 | R23 | Event-extraction model controls | Model and data terms recorded; spending limit (currently ₹0); prompt-injection tests; external text treated as data |
+| R24 | Two prediction engines, intraday and swing, on shared infrastructure (owner decision) | Separately versioned, validated, costed and reported; each has its own release gate |
+| R25 | Intraday horizons: 15, 30, 60 minutes and remaining session | Prediction frequency and decision times configurable and fixed before evaluation; horizons that do not fit before square-off are not issued; NO TRADE supported |
+| R26 | Intraday features | Minute price and volume, technical indicators, opening range, intraday volatility and volume, news events, market direction, sector strength, external signals; all point-in-time |
+| R27 | Trading session, exchange calendar and pre-market processing | Sessions, holidays and special sessions handled; pre-market information timestamped |
+| R28 | Minute candle validation and freshness | Duplicate, invalid, missing and late candles detected; stale data gives NO TRADE |
+| R29 | Real-time event processing | End-to-end latency from source to signal measured against a limit set at T04 |
+| R30 | Intraday entry and exit monitoring | Replay and live-paper tests cover gaps, outages and unfilled orders |
+| R31 | Broker product rules | Intraday product, margin, short-selling and square-off rules verified from official sources and dated |
+| R32 | No unintended overnight exposure | Square-off starts before a configured deadline ahead of the broker's; failures raise an alert and are reported as unresolved |
+| R33 | Intraday cost model and limits | Costs, position limits and loss limits separate from swing |
+| R34 | Conservative fill and stop simulation | Latency, slippage and partial or no fill modelled; if target and stop fall in the same candle and order is unknown, assume the stop |
+| R35 | No reconstruction of intraday execution from daily candles | Intraday simulation requires intraday data |
 
-## Proposed prediction targets for the swing pilot (not approved)
+## Proposed prediction targets for the swing engine (not approved)
 Decision timestamp: 8:00 PM IST on trading day t. Only data available by then is used. Reference entry: open of session t+1. Three separate targets:
 
 | Horizon | Reference exit |
@@ -39,7 +51,10 @@ Decision timestamp: 8:00 PM IST on trading day t. Only data available by then is
 
 Reference returns are defined separately from actual strategy execution returns. Net-of-cost profitability is evaluated with the Phase 4 cost-aware harness (transaction costs and slippage). Pass thresholds and the stop criterion are fixed at T04, before training.
 
-Note: the 1-session target enters and exits on the same day, so its costs and product type must be treated accordingly.
+The 1-session target (open to close of t+1) is a same-day trade: for execution it is evaluated under intraday costs and product rules, and stays prediction-only until intraday simulation passes its gate. Initial multi-session swing simulation and execution use the 2 and 3-session horizons and are long-only. An optional pre-market refresh is a separately versioned prediction.
+
+## Model evaluation
+Report separately for intraday and swing: directional and balanced accuracy, probability calibration and Brier score, return prediction error, prediction interval coverage, Precision@K, net-of-cost returns, maximum drawdown, profit factor, risk-adjusted performance and turnover. No arbitrary accuracy targets. Thresholds, risk limits, evaluation windows and stop criteria are set at T04, before training and final-test evaluation. If news does not add predictive value, keep it for research or explanation only.
 
 ## Leakage controls
 - Chronological walk-forward validation.
@@ -66,6 +81,6 @@ UTC storage with IST display; reproducible environments with pinned versions; se
 To be given measurable values at T04: data and decision latency, availability during market hours, backup and restore, data retention, dashboard access control, clock synchronisation, logging.
 
 ## Testing and validation requirements
-Define the detailed plan before ingestion code (Phase 2), covering: data quality and provenance; leakage checks; API contracts; unit and integration tests; failure injection (outage, stale data, duplicates); risk limits and kill switch; security and secret scanning; a minimum paper-trading period with pass criteria.
+Define the detailed plan before ingestion code (Phase 2), covering: data quality and provenance; leakage checks; API contracts; unit and integration tests; failure injection (outage, stale data, duplicates); risk limits and kill switch; security and secret scanning; a minimum paper-trading period with pass criteria, separately for intraday and swing; intraday paper trading uses live market data and live news.
 
 No requirement is yet certified implemented.

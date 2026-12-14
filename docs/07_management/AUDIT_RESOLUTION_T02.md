@@ -83,3 +83,20 @@ Base cf78535b5be2aa575c6da55bf2ada91302c220e6. Outcome: substantially acceptable
 | - | T03 criteria | T03_ACCEPTANCE_CRITERIA.md | Applied, provisional |
 
 This changes the H05 target from a single three-day label to three horizons, and settles V02 and V03 from an engineering view. V01 is handled in T03; V04 is addressed by the historical selection rule, with sample size still a limitation.
+
+## ChatGPT final review of commit b7f4180cadbe65fb5c8cfdd9ba48f6233dfdc6a8
+Engineering review: PASS for that commit; recommended for owner approval and merge. ChatGPT did not open the binary Excel registers; spreadsheet validation is Claude's evidence. It recommended CSV registers (D17, owner approval needed).
+
+## Owner scope change after that review
+Intraday added to the initial release (D19). This is a material change: the PASS does not cover it and the new commit needs review.
+
+Effect on findings: M03 is now handled by separate engines and gates (R24, R33), not by piloting one mode. H09, H04 and M07 become more urgent for intraday.
+
+## Current owner decisions outstanding
+1. Approve, amend or reject the branch and merge.
+2. Numeric data targets, news thresholds, prediction horizons and decision times.
+3. How intraday strategies are approved within their short validity windows.
+4. Approval boundaries; pass thresholds and stop criteria (T04).
+5. CSV migration (D17).
+6. When to make the repository private (D14).
+This list replaces the earlier one above.

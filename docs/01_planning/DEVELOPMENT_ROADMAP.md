@@ -1,20 +1,22 @@
-# Roadmap | draft v0.2 (proposed, T02-B) | gated, estimates not commitments
-| Phase | Deliverable | Exit gate |
-|---|---|---|
-| 0 | Documentation and audit corrections | Owner reviews and approves T02-B |
-| 1 | Data source feasibility (T03) | Required sources have recorded permissions and samples; scope and costs agreed |
-| 2 | Small data collection prototype | Test plan approved; validated sample with provenance, timestamps and deduplication |
-| 3 | Historical data storage and validation | Point-in-time, versioned datasets pass quality checks |
-| 4 | Price-only baseline and technical analysis (V0, V1) | Cost-aware walk-forward evaluation harness; leakage audit |
-| 5 | Financial news intelligence | Labelled event evaluation and reproducible features |
-| 6 | AI prediction models (V2) | Calibration; news shows or fails to show incremental value over baseline |
-| 7 | Market scanner and stock ranking | Ranking compared with baseline |
-| 8 | Additional sources (V3, V4) | Each addition justified by measured benefit; ensemble and ranking revalidated (V5) |
-| 9 | Trading strategy generation (V6) | Only validated templates; invalid plans rejected |
-| 10 | Strategy backtesting and risk management | Cost-aware replay and risk tests |
-| 11 | Personal dashboard | Owner selection and approval flow tested |
-| 12 | Paper trading | Agreed period and pass criteria met; reconciliation tested |
-| 13 | Optional controlled Zerodha integration | Current regulatory and broker review; explicit approval |
-| 14 | Continuous improvement (V7) | Drift monitoring; controlled, approved retraining |
+# Roadmap | draft v0.4 (proposed, T02-B) | gated, estimates not commitments
+Intraday and swing are both in the initial release (owner decision). Each passes its own gates.
 
-The evaluation harness (walk-forward splits, cost model, leakage checks) is built in Phase 4 and reused; Phase 10 adds strategy-level replay. Do not advance merely because a calendar date arrives. An unavailable optional source does not block unrelated work.
+| Phase | Shared and swing deliverable | Intraday deliverable | Exit gate |
+|---|---|---|---|
+| 0 | Documentation and audit corrections | Scope change recorded | Owner approves T02-B |
+| 1 | T03 feasibility: daily prices, news, reference sources | Minute prices, live data, live news, broker rules | Permissions and samples recorded; scope and costs agreed |
+| 2 | Small collection prototype | Minute and live-feed capture | Test plan approved; validated samples with provenance, timestamps, deduplication |
+| 3 | Historical storage and validation | Minute-candle validation | Point-in-time, versioned datasets pass quality checks |
+| 4 | Daily price-only baseline and technical analysis | Minute price-only baseline | Cost-aware walk-forward harness per mode; leakage audit |
+| 5 | Financial news intelligence | Real-time event processing | Labelled evaluation; measured latency |
+| 6 | Swing prediction models | Intraday prediction models | Calibration; news incremental value reported per mode |
+| 7 | Scanner and ranking | Intraday scan with NO TRADE | Ranking compared with baseline |
+| 8 | Additional sources | Additional sources | Measured benefit; ensemble revalidated |
+| 9 | Strategy generation | Intraday templates and square-off | Invalid plans rejected |
+| 10 | Backtesting and risk | Conservative intraday fill simulation | Cost-aware replay and risk tests per mode |
+| 11 | Personal dashboard | Time-limited intraday approvals | Selection and approval flow tested |
+| 12 | Swing paper trading | Intraday paper trading on live data | Each mode meets its own period and pass criteria |
+| 13 | Optional Zerodha integration | Product and square-off rules | Regulatory and broker review; explicit approval |
+| 14 | Continuous improvement | Continuous improvement | Drift monitoring; approved retraining |
+
+Within a phase, shared and daily-data work can proceed while intraday data is unresolved; an unmet intraday gate blocks only the intraday release. Do not advance merely because a calendar date arrives.
