@@ -1,4 +1,4 @@
-# Project master | draft v0.2 (proposed, T02-B)
+# Project master | draft v0.3 (proposed, T02-B)
 Status: proposed for owner approval. Provisional defaults are not approvals.
 
 ## Vision
@@ -13,14 +13,14 @@ Data collection → data validation → financial event extraction → technical
 Live execution stays disabled until separately approved and validated.
 
 ## Provisional engineering defaults (not owner-approved)
-- NSE equities; initial pilot of 10 liquid stocks. The selection rule must be fixed as of a stated past date.
-- Start with daily prices and swing prediction, maximum holding three trading sessions. Add intraday after the baseline methodology is validated.
-- Pilot is long-only until the broker's short-selling rules for multi-session cash positions are confirmed.
+- NSE equities; initial pilot of 10 liquid stocks, selected using index membership and liquidity information available at a predetermined historical date, never future performance.
+- Start with daily prices and swing prediction, with separate one-, two- and three-session prediction horizons. Add intraday after the baseline methodology is validated.
+- Swing pilot is long-only. Intraday short-selling is a separate future capability.
 - Forex is an analytical input, not a traded instrument. No futures and options execution in the initial release.
 - Zerodha is the intended execution broker.
-- Additional operating budget ₹0; no paid service without owner approval.
+- ₹0 research and initial prototype budget; later operating budget decided after feasibility. No paid service without owner approval.
 - Local Python development; files or PostgreSQL first, TimescaleDB only where justified; Streamlit is a candidate dashboard; GitHub is the canonical source of truth.
-- Paper trading before live trading.
+- Paper execution only; live trading deferred.
 
 ## Architecture principles
 Modular Python application. Monitoring runs as its own process, separate from the dashboard. No multi-user, subscription, payment or public-facing services, commercial data distribution, Kubernetes, unnecessary cloud infrastructure, premature distributed systems or unrestricted AI-generated executable trading code. Keep security, testing, audit logging, data validation and risk controls.

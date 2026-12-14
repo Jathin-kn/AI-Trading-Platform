@@ -3,7 +3,9 @@ Last session: 2026-12-14, T02-B documentation update. Base commit: cf78535b5be2a
 
 ## Before T03
 1. Owner reviews the branch and docs/07_management/AUDIT_RESOLUTION_T02.md.
-2. Owner makes the repository private, then confirms ChatGPT can still read it.
+2. ChatGPT re-reviews the latest branch commit (previous review: 3828535).
+3. Owner approves or changes the T03 criteria (docs/03_research/T03_ACCEPTANCE_CRITERIA.md).
+4. Make the repository private before implementation, sensitive datasets or broker integration (D14).
 
 ## Next task T03: data-source feasibility
 Lead: ChatGPT. Independent review: Claude.

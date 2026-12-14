@@ -14,5 +14,10 @@
 | D11 | 2026-12-14 | Modular Python application; no enterprise infrastructure | Proposed (T02-B) | Avoid premature complexity |
 | D12 | 2026-12-14 | ChatGPT leads T03; Claude reviews | Proposed (T02-B) | Matches agreed roles |
 | D13 | 2026-12-14 | D02 approved creating the starter documents, not their content | Proposed (audit L02) | Removes ambiguity |
+| D14 | 2026-12-14 | Repository temporarily public for AI collaboration during research; recommended private before implementation, sensitive data or broker integration | User stated | Gives reviewers access; security risk K11 |
+| D15 | 2026-12-14 | ₹0 applies to research and initial prototype; operating budget set after feasibility. Clarifies D09 | Provisional | Do not fix a permanent limit early |
+| D16 | 2026-12-14 | Long-only swing pilot; 1, 2 and 3-session targets; decision time 8:00 PM IST | Provisional | ChatGPT review of 3828535 |
+| D17 | 2026-12-14 | CSV as canonical register format, Excel as generated report only; no data discarded | Proposed, needs owner approval | Readable diffs, one source of truth |
+| D18 | 2026-12-14 | T03 acceptance criteria in docs/03_research/T03_ACCEPTANCE_CRITERIA.md | Provisional | Define pass/fail before research |
 
 Append changes with evidence, alternatives and approval; do not erase history.

@@ -42,7 +42,7 @@ ChatGPT reported reading the GitHub repository. It accepted C01, C02 and H01-H11
 ## Additional findings from ChatGPT
 | ID | Finding | Resolution | State |
 |---|---|---|---|
-| N01 | Repository was public (Claude verified it still was on 2026-12-14) | K11 | Open: owner action |
+| N01 | Repository was public at audit; briefly private; made public again temporarily by owner | K11, D14 | Open: accepted temporarily by owner |
 | N02 | Rights for derived data and models unclear | R21, K12 | Open |
 | N03 | Availability time differs from publication time | R17, K13 | Applied |
 | N04 | Safe behaviour in provider outage | R18, K14 | Applied; open-position rule to be defined |
@@ -62,7 +62,24 @@ ChatGPT reported reading the GitHub repository. It accepted C01, C02 and H01-H11
 
 ## Outstanding owner decisions
 1. Approve, amend or reject this branch.
-2. Make the repository private.
+2. When to make the repository private again (D14).
 3. Confirm provisional defaults (D08, D09) and the 10-stock selection rule.
 4. Approve the approval boundaries and prediction target; set pass thresholds and stop criterion.
-5. Whether to keep .xlsx registers.
+5. Approve or reject moving registers to CSV (D17).
+6. Approve the T03 acceptance criteria (D18).
+
+## ChatGPT independent review of commit 382853599d5a70a8c582fe1c1a531283514ea72a
+Base cf78535b5be2aa575c6da55bf2ada91302c220e6. Outcome: substantially acceptable; minor corrections required; owner approval still required.
+
+| Ref | Correction requested | Applied in | State |
+|---|---|---|---|
+| A | Separate 1, 2, 3-session targets; 8:00 PM IST; reference vs execution returns | Requirements | Applied, provisional |
+| B | Explicit leakage controls | Requirements, R17 | Applied |
+| C | Separate prediction and strategy engines | R03, R06 | Applied |
+| D | Approval boundaries | Requirements | Applied, provisional |
+| E | Three emergency controls; exits not guaranteed | Requirements, R09 | Applied |
+| - | Budget and pilot defaults | Master, D15, D16 | Applied, provisional |
+| - | CSV registers | D17 | Open: owner approval |
+| - | T03 criteria | T03_ACCEPTANCE_CRITERIA.md | Applied, provisional |
+
+This changes the H05 target from a single three-day label to three horizons, and settles V02 and V03 from an engineering view. V01 is handled in T03; V04 is addressed by the historical selection rule, with sample size still a limitation.
